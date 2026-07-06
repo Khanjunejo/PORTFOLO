@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Khan — Full-Stack Developer / Systems Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0A0D12;
+    --panel:#12161F;
+    --panel-2:#181D28;
+    --ink:#E7EAEE;
+    --mute:#7C8798;
+    --cyan:#4CD3E8;
+    --amber:#F2A93B;
+    --green:#3ECF8E;
+    --line:#232B38;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--cyan); color:var(--void); }
+
+  .mono{ font-family:'Space Mono', monospace; }
+
+  a{ color:var(--cyan); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  /* ===== Window chrome header ===== */
+  .titlebar{
+    position:sticky; top:0; z-index:50;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    backdrop-filter:blur(8px);
+  }
+  .titlebar-left{ display:flex; align-items:center; gap:14px; }
+  .dots{ display:flex; gap:6px; }
+  .dots span{ width:11px; height:11px; border-radius:50%; display:block; }
+  .dots span:nth-child(1){ background:#FF5F57; }
+  .dots span:nth-child(2){ background:#FEBC2E; }
+  .dots span:nth-child(3){ background:#28C840; }
+  .titlebar-name{ font-family:'Space Mono', monospace; font-size:13px; color:var(--mute); }
+  .titlebar-nav{ display:flex; gap:22px; font-family:'Space Mono', monospace; font-size:13px; }
+  .titlebar-nav a{ color:var(--mute); }
+  .titlebar-nav a:hover{ color:var(--cyan); text-decoration:none; }
+  @media (max-width:640px){ .titlebar-nav{ display:none; } }
+
+  section{ padding:100px 24px; max-width:1080px; margin:0 auto; }
+
+  /* ===== Hero / boot sequence ===== */
+  .hero{ padding-top:90px; padding-bottom:70px; }
+  .prompt-line{ font-family:'Space Mono', monospace; font-size:14px; color:var(--green); margin-bottom:6px; }
+  .prompt-line .sigil{ color:var(--mute); margin-right:10px; }
+  #boot-output{ min-height:210px; }
+  .type-cursor{ display:inline-block; width:9px; height:20px; background:var(--cyan); vertical-align:middle; animation:blink 1s step-end infinite; margin-left:2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-size:clamp(32px, 5vw, 52px);
+    font-weight:700;
+    margin:18px 0 6px;
+    letter-spacing:-0.5px;
+  }
+  .hero .role{ font-size:18px; color:var(--mute); margin-bottom:26px; }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:12.5px;
+    padding:8px 14px; border:1px solid var(--green); border-radius:5px;
+    color:var(--green); background:rgba(62,207,142,0.07);
+    letter-spacing:0.5px;
+  }
+  .pulse-dot{ width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(62,207,142,0.7); animation:pulse 2s infinite; }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(62,207,142,0.6); }
+    70%{ box-shadow:0 0 0 8px rgba(62,207,142,0); }
+    100%{ box-shadow:0 0 0 0 rgba(62,207,142,0); }
+  }
+
+  .hero-pitch{ max-width:640px; color:var(--mute); font-size:15.5px; margin-top:26px; }
+  .hero-pitch strong{ color:var(--ink); font-weight:600; }
+
+  /* ===== Section headers ===== */
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:36px; }
+  .section-num{ font-family:'Space Mono', monospace; color:var(--amber); font-size:14px; }
+  .section-head h2{ font-size:26px; font-weight:600; }
+  .section-sub{ color:var(--mute); font-size:14px; margin-top:-26px; margin-bottom:36px; font-family:'Space Mono', monospace; }
+
+  /* ===== Registry cards ===== */
+  .registry-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:28px;
+    margin-bottom:20px;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .registry-card:hover{ border-color:var(--cyan); transform:translateY(-2px); }
+  .registry-card.featured{ border-color:var(--cyan); background:linear-gradient(180deg, rgba(76,211,232,0.05), var(--panel)); }
+
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+  .card-title{ font-size:20px; font-weight:600; }
+  .status-pill{
+    font-family:'Space Mono', monospace; font-size:11px; padding:4px 10px; border-radius:4px;
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  }
+  .status-live{ color:var(--green); background:rgba(62,207,142,0.1); border:1px solid rgba(62,207,142,0.3); }
+  .status-build{ color:var(--amber); background:rgba(242,169,59,0.1); border:1px solid rgba(242,169,59,0.3); }
+  .status-dot-sm{ width:6px; height:6px; border-radius:50%; background:currentColor; }
+
+  .card-desc{ color:var(--mute); font-size:14.5px; margin-bottom:16px; }
+  .card-desc b{ color:var(--ink); font-weight:600; }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .tag{
+    font-family:'Space Mono', monospace; font-size:11.5px; color:var(--cyan);
+    border:1px solid var(--line); padding:4px 10px; border-radius:4px; background:var(--panel-2);
+  }
+  .card-links{ display:flex; gap:18px; font-family:'Space Mono', monospace; font-size:13px; }
+  .card-links a::before{ content:"→ "; }
+
+  /* Game grid */
+  .game-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:16px; }
+  .game-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px;
+    transition:border-color 0.2s ease;
+  }
+  .game-card:hover{ border-color:var(--amber); }
+  .game-card .g-title{ font-weight:600; font-size:15px; margin-bottom:6px; }
+  .game-card .g-desc{ color:var(--mute); font-size:13px; }
+  .brand-note{ color:var(--mute); font-size:13.5px; margin-top:22px; font-family:'Space Mono', monospace; }
+  .brand-note b{ color:var(--amber); }
+
+  /* Stack */
+  .stack-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:24px; }
+  .stack-group h3{
+    font-family:'Space Mono', monospace; font-size:12.5px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;
+  }
+  .stack-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* Contact / footer */
+  .terminal-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:30px;
+    font-family:'Space Mono', monospace; font-size:14px;
+  }
+  .terminal-box .line{ margin-bottom:10px; }
+  .terminal-box .k{ color:var(--mute); }
+  .terminal-box .v{ color:var(--ink); }
+  footer{ text-align:center; padding:40px 24px 60px; color:var(--mute); font-family:'Space Mono', monospace; font-size:12.5px; }
+
+  .fill-in{ color:var(--amber); border-bottom:1px dashed var(--amber); cursor:help; }
+
+  @media (max-width:640px){
+    section{ padding:70px 18px; }
+    .card-top{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="titlebar-left">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <span class="titlebar-name">muhammadkhan@portfolio:~$</span>
+  </div>
+  <nav class="titlebar-nav">
+    <a href="#work">projects</a>
+    <a href="#games">games</a>
+    <a href="#stack">stack</a>
+    <a href="#contact">contact</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div id="boot-output"></div>
+  <div class="badge"><span class="pulse-dot"></span> OPEN TO — REMOTE INTERNSHIP · WEB DEVELOPMENT / AI</div>
+  <p class="hero-pitch">
+    I build and ship full-stack web apps, AI-powered tools, and browser games — solo, end to end,
+    from backend to deploy. <strong>Not a tutorial portfolio</strong> — everything below is either live in production
+    or fully playable right now.
+  </p>
+</section>
+
+<section id="work">
+  <div class="section-head"><span class="section-num">01</span><h2>Shipped Work</h2></div>
+  <p class="section-sub">// production apps, deployed and monetized</p>
+
+  <div class="registry-card featured">
+    <div class="card-top">
+      <div class="card-title">AI Email Generator</div>
+      <span class="status-pill status-live"><span class="status-dot-sm"></span>LIVE</span>
+    </div>
+    <div class="card-desc">
+      Full-stack <b>Flask</b> web app that drafts professional emails from a prompt. <b>8 templates</b>,
+      <b>8 languages</b>, voice input, a one-click "Polish" rewrite mode, tone checker, summarizer,
+      signature builder, WhatsApp sharing, usage analytics, and save-to-database history.
+      Runs on <b>OpenRouter's</b> free-tier AI API. Shipped with full <b>PWA support</b> for installability on mobile
+      and desktop, built toward Play Store / Microsoft Store submission.
+    </div>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">OpenRouter API</span>
+      <span class="tag">PWA</span><span class="tag">JavaScript</span><span class="tag">Voice Input</span>
+      <span class="tag">SQLite</span>
+    </div>
+    <div class="card-links">
+      <a href="https://github.com/Khanjunejo/email-generator" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="#" class="fill-in" title="Add your live Railway URL here">Live demo (add your Railway URL)</a>
+    </div>
+  </div>
+
+
+</section>
+
+<section id="games">
+  <div class="section-head"><span class="section-num">02</span><h2>Game Collection</h2></div>
+  <p class="section-sub">// browser games, AdSense-ready, self-contained builds</p>
+
+  <div class="game-grid">
+    <div class="game-card">
+      <div class="g-title">Zombie Survival</div>
+      <div class="g-desc">Wave-based survival shooter, branded under "Qazi Games."</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Tower Defense</div>
+      <div class="g-desc">6 tower types, gem shop economy, unlockable achievements.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Galaxy Strike</div>
+      <div class="g-desc">Space shooter with escalating enemy patterns.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Cyber Serpent Pro</div>
+      <div class="g-desc">Neon-themed snake game with a scoring engine.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Neon Overdrive</div>
+      <div class="g-desc">Arcade-style racer with a synthwave visual identity.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Cyber Brawler</div>
+      <div class="g-desc">Beat-em-up combat with combo-based fighting.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Flappy Bird Clone</div>
+      <div class="g-desc">Classic mechanics rebuilt from scratch.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Memory Match</div>
+      <div class="g-desc">Card-matching puzzle with difficulty scaling.</div>
+    </div>
+    <div class="game-card">
+      <div class="g-title">Tic-Tac-Toe</div>
+      <div class="g-desc">Clean single/two-player build with unbeaten AI mode.</div>
+    </div>
+  </div>
+  <p class="brand-note">
+    Every build shares the same engineering standard: <b>AdSense-compliant</b> ad placements,
+    <b>Web Audio API</b> sound design (zero external audio files), a dark futuristic UI
+    (Space Grotesk / Space Mono), and a single self-contained HTML file — no build step required to run.
+  </p>
+</section>
+
+<section id="stack">
+  <div class="section-head"><span class="section-num">03</span><h2>Stack</h2></div>
+  <div class="stack-grid">
+    <div class="stack-group">
+      <h3>Backend</h3>
+      <div class="stack-tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
+        <span class="tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <h3>Frontend</h3>
+      <div class="stack-tags">
+        <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        <span class="tag">PWA</span><span class="tag">Web Audio API</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <h3>AI / APIs</h3>
+      <div class="stack-tags">
+        <span class="tag">OpenRouter</span><span class="tag">Speech Recognition</span>
+        <span class="tag">TTS (SAPI / gTTS)</span><span class="tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <h3>Deploy & Tools</h3>
+      <div class="stack-tags">
+        <span class="tag">Railway</span><span class="tag">Git / GitHub</span>
+        <span class="tag">Gumroad</span><span class="tag">Contra</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head"><span class="section-num">04</span><h2>Contact</h2></div>
+  <div class="terminal-box">
+    <div class="line"><span class="k">$ cat</span> <span class="v">contact.json</span></div>
+    <div class="line">{</div>
+    <div class="line">&nbsp;&nbsp;"name": <span class="v">"Muhammad Khan"</span>,</div>
+    <div class="line">&nbsp;&nbsp;"location": <span class="v">"Bandar Road, Larkana, Sindh, Pakistan"</span>,</div>
+    <div class="line">&nbsp;&nbsp;"email": <span class="v"><a href="mailto:khandjffj179@gmail.com">"khandjffj179@gmail.com"</a></span>,</div>
+    <div class="line">&nbsp;&nbsp;"phone": <span class="v"><a href="tel:+923252574664">"0325-2574664"</a></span>,</div>
+    <div class="line">&nbsp;&nbsp;"github": <span class="v"><a href="https://github.com/Khanjunejo" target="_blank" rel="noopener">"github.com/Khanjunejo"</a></span>,</div>
+    <div class="line">&nbsp;&nbsp;"status": <span class="v" style="color:var(--green)">"available for remote internship — immediate start"</span></div>
+    <div class="line">}</div>
+  </div>
+</section>
+
+<footer>
+  built solo, deployed remotely — same as everything above.
+</footer>
+
+<script>
+const bootLines = [
+  { prompt: "~$", text: "whoami", color: "#7C8798" },
+  { prompt: "", text: "Muhammad Khan — Full-Stack Developer", isResult: true, size: "big" },
+  { prompt: "~$", text: "cat role.txt", color: "#7C8798" },
+  { prompt: "", text: "Python / Flask · JavaScript · AI APIs · Browser Games", isResult: true },
+  { prompt: "~$", text: "systemctl status availability", color: "#7C8798" },
+];
+
+const output = document.getElementById('boot-output');
+let lineIndex = 0;
+
+function typeLine(callback){
+  if(lineIndex >= bootLines.length){ callback(); return; }
+  const item = bootLines[lineIndex];
+  const div = document.createElement('div');
+  if(item.prompt){
+    div.className = 'prompt-line mono';
+  } else if (item.size === 'big') {
+    div.style.cssText = "font-size:clamp(28px,4.5vw,46px); font-weight:700; margin:14px 0 4px; letter-spacing:-0.5px;";
+  } else {
+    div.className = 'mono';
+    div.style.cssText = "color:#7C8798; font-size:14px; margin-bottom:18px;";
+  }
+  output.appendChild(div);
+
+  const fullText = item.prompt ? item.prompt + " " + item.text : item.text;
+  let charIndex = 0;
+  const speed = item.isResult ? 18 : 32;
+
+  function typeChar(){
+    if(charIndex <= fullText.length){
+      if(item.prompt){
+        div.innerHTML = '<span class="sigil">'+item.prompt+'</span>' + fullText.slice(item.prompt.length+1, charIndex);
+      } else {
+        div.textContent = fullText.slice(0, charIndex);
+      }
+      charIndex++;
+      setTimeout(typeChar, speed);
+    } else {
+      lineIndex++;
+      setTimeout(()=>typeLine(callback), 220);
+    }
+  }
+  typeChar();
+}
+
+typeLine(()=>{
+  const cursor = document.createElement('span');
+  cursor.className = 'type-cursor';
+  output.appendChild(cursor);
+});
+
+// scroll reveal for registry/game cards
+const revealTargets = document.querySelectorAll('.registry-card, .game-card, .stack-group');
+revealTargets.forEach(el=>{
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(14px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+});
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealTargets.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
